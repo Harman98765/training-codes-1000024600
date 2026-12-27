@@ -1,0 +1,76 @@
+1.Rotate array by k(time=O(n),space=O(1))
+class Solution {
+    public void rotate(int[] nums, int k) {
+        int n=nums.length;
+        k=k%n;
+        if(k==0){
+            return;
+        }
+        reverse(nums,0,n-1);
+        reverse(nums,0,k-1);
+        reverse(nums,k,n-1);
+    }
+    private void reverse(int[] nums,int s,int e){
+        while(s<e){
+            int t=nums[s];
+            nums[s]=nums[e];
+            nums[e]=t;
+            e--;
+            s++;
+        }
+    }
+}
+
+2.maximum subarray(time=O(n),space=O(1))
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int maxsum=Integer.MIN_VALUE;
+        int sum=0;
+        for(int i=0;i<nums.length;i++){
+            sum+=nums[i];
+            maxsum=Math.max(sum,maxsum);
+            if(sum<0){
+                sum=0;
+            }
+        }
+        return maxsum;
+    }
+}
+
+3.majority element(time=O(n),space=O(1))
+class Solution {
+    public int majorityElement(int[] nums) {
+        int candidate=0;
+        int vote=0;
+        for(int i=0;i<nums.length;i++){
+            if(vote==0){
+                candidate=nums[i];
+                vote=1;
+            }
+            else if(nums[i]==candidate){
+                vote++;
+            }
+            else{
+                vote--;
+            }
+            
+        }
+        return candidate;
+    }
+}
+
+4.missing number(time=O(n),space=O(1))
+class Solution {
+    public int missingNumber(int[] nums) {
+        int n=nums.length;
+        int sum=0;
+        int maxsum=0;
+        for(int i=0;i<n;i++){
+            sum+=nums[i];
+        }
+        for(int i=0;i<=n;i++){
+            maxsum+=i;
+        }
+        return (maxsum-sum);
+    }
+}
