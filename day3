@@ -42,4 +42,31 @@ class Solution {
     }
 }
 
-3.(time=O(),space=O())
+3.Rotate string(time=O(n^2),space=O(n))
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        if(s.length()!=goal.length()){
+            return false;
+        }
+        String news=s+s;
+        return news.contains(goal);
+    }
+}
+
+4.Is subsequence(time=O(n),space=O(1))
+class Solution {
+    public boolean isSubsequence(String s, String t) {
+        int i=0;
+        int j=0;
+        while((i<s.length())&&(j<t.length())){
+            if(s.charAt(i)==t.charAt(j)){
+                i++;
+                j++;
+            }
+            else{
+                j++;
+            }
+        }
+        return i==s.length();
+    }
+}
