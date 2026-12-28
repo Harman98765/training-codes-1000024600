@@ -20,7 +20,7 @@ class Solution {
     }
 }
 
-2.Valid Anagram(time=O(n),space=O(n))
+2.Valid Anagram(time=O(n),space=O(1))
 class Solution {
     public boolean isAnagram(String s, String t) {
         char[] a=s.toCharArray();
