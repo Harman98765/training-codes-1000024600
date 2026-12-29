@@ -114,3 +114,90 @@ public class Solution {
         return null;
     }
 }
+
+5.Delete middle element(time=O(n),space=O(1))
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode deleteMiddle(ListNode head) {
+        ListNode slow=head;
+        ListNode fast=head;
+        ListNode prev=null;
+        if(head==null || head.next==null){
+            return null;
+        }
+        while (fast!=null && fast.next!=null){
+            fast=fast.next.next;
+            prev=slow;
+            slow=slow.next;
+        }
+        prev.next=slow.next;
+        return head;
+    }
+}
+
+6.intersection of 2 linked list(time=O(),space=O(1))
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode(int x) {
+ *         val = x;
+ *         next = null;
+ *     }
+ * }
+ */
+public class Solution {
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        ListNode a=headA;
+        ListNode b=headB;
+        while(a!=b){
+            a=(a==null)?headA:a.next;
+            b=(b==null)?headB:b.next;
+        }
+        return a;
+    }
+}
+
+7.delete Duplicates(time=O(n),space=(1))
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+        if(head==null){
+            return null;
+        }
+        ListNode prev=head;
+        ListNode temp=head.next;
+        while(temp!=null){
+            if(temp.val==prev.val){
+                temp=temp.next;
+                continue;
+            }
+            prev.next=temp;
+            prev=temp;
+            temp=temp.next;
+        }
+        prev.next=null;
+        return head;
+    }
+}
+
+8.(time=O(),space=O())
