@@ -60,3 +60,5 @@ class Solution {
         return dummy.next;
     }
 }
+
+3.(time=O(),space=O())
