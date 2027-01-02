@@ -1,0 +1,76 @@
+1.Backspace string compare(t=O(n),s=O(n))
+class Solution {
+    public boolean backspaceCompare(String s, String t) {
+        Stack<Character> a=new Stack<>();
+        Stack<Character> b=new Stack<>();
+        for(char c : s.toCharArray()){
+            if(c != '#'){
+                a.push(c);
+            } else if(!a.isEmpty()){
+                a.pop();
+            }
+        }
+        for(char c : t.toCharArray()){
+            if(c != '#'){
+                b.push(c);
+            } else if(!b.isEmpty()){
+                b.pop(); 
+            }
+        }
+        return a.equals(b);
+    }
+}
+
+2.Make the string great(t=O(n),space=O(n))
+class Solution {
+    public String makeGood(String s) {
+        Stack<Character> st=new Stack<>();
+        for ( char c:s.toCharArray()){
+            if(!st.isEmpty() && Math.abs(st.peek() - c)== 32){
+                st.pop();
+            }
+            else{
+                st.push(c);
+            }
+        }
+        StringBuilder str = new StringBuilder("");
+        while(!st.isEmpty()){
+            str.append(st.pop());
+        }
+        str=str.reverse();
+        return str.toString();
+    }
+}
+
+3.Astroid Collision(t=O(n),space=O(n))
+class Solution {
+    public int[] asteroidCollision(int[] asteroids) {
+        Stack<Integer> s = new Stack<>();
+
+        for (int a : asteroids) {
+            boolean destroyed = false;
+            while (!s.isEmpty() && s.peek() > 0 && a < 0) {
+                if (s.peek() < -a) {
+                    s.pop();
+                } else if (s.peek() == -a) {
+                    s.pop();
+                    destroyed = true;
+                    break;
+                } else {
+                    destroyed = true;
+                    break;
+                }
+            }
+            if (!destroyed) {
+                s.push(a);
+            }
+        }
+        int[] ans = new int[s.size()];
+        for (int i = ans.length - 1; i >= 0; i--) {
+            ans[i] = s.pop();
+        }
+        return ans;
+    }
+}
+
+4.
