@@ -73,4 +73,17 @@ class Solution {
     }
 }
 
-4.
+4.Consecutive 1s not allowed(t=O(),s=O())
+class Solution {
+  public:
+    int countStrings(int n) {
+        // code here
+        if(n==0 || n==1){
+            return n+1;
+        }
+        else{
+            return countStrings(n-1) + countStrings(n-2);
+        }
+    }
+};
+--not optimal as shows time limit exceeded
